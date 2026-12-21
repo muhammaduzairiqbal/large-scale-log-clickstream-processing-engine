@@ -1,0 +1,13 @@
+services:
+  streamlens-app:
+    build: .
+    container_name: streamlens-app
+    ports: ["4000:4000"]
+    environment:
+      PORT: "4000"
+      DATABASE_PATH: /data/streamlens.db
+      MAX_UPLOAD_MB: "5"
+    volumes: ["streamlens-data:/data"]
+    restart: unless-stopped
+volumes:
+  streamlens-data:
